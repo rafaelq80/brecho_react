@@ -13,13 +13,13 @@ function FormCategoria() {
 
       >
         <div className="flex flex-col gap-2">
-          <label htmlFor="tipo" className="text-slate-800 font-medium">Categoria</label>
+          <label htmlFor="departamento" className="text-slate-800 font-medium">Categoria</label>
 
           <input
             type="text"
             placeholder="Categoria"
-            id="tipo"
-            name="tipo"
+            id="departamento"
+            name="departamento"
             required
             className="p-2 text-base border rounded-lg border-slate-300 focus:ring-2 focus:ring-rose-400 focus:outline-none"
           />

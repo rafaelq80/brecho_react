@@ -9,7 +9,7 @@ function CardCategorias() {
       </header>
 
       <p className="p-8 text-2xl text-slate-700 h-full">
-        Categoria
+        Categoria (Departamento)
       </p>
 
       <div className="flex">

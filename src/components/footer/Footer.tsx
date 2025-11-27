@@ -14,9 +14,17 @@ function Footer() {
 				<p className="text-sm text-slate-500 mb-3">Acompanhe nossas redes sociais</p>
 
 				<div className="flex gap-4">
-					<LinkedinLogoIcon size={32} weight="bold" className="hover:text-rose-400 transition" />
-					<InstagramLogoIcon size={32} weight="bold" className="hover:text-rose-400 transition" />
-					<FacebookLogoIcon size={32} weight="bold" className="hover:text-rose-400 transition" />
+					<a href="#" target="_blank" className="hover:text-rose-400 transition cursor-pointer">
+						<LinkedinLogoIcon size={32} weight="bold"  />
+					</a>
+					
+					<a href="#" target="_blank" className="hover:text-rose-400 transition cursor-pointer">
+						<InstagramLogoIcon size={32} weight="bold" className="hover:text-rose-400 transition" />
+					</a>
+
+					<a href="#" target="_blank" className="hover:text-rose-400 transition cursor-pointer">
+						<FacebookLogoIcon size={32} weight="bold" className="hover:text-rose-400 transition" />
+					</a>
 				</div>
 
 			</div>
