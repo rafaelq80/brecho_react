@@ -1,5 +1,54 @@
-﻿
+﻿import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import type Categoria from "../../../models/Categoria";
+import { listar, deletar } from "../../../services/Service";
+import { ClipLoader } from "react-spinners";
+
 function DeletarCategoria() {
+
+	const navigate = useNavigate()
+
+    const [isLoading, setIsLoading] = useState<boolean>(false)
+    const [categoria, setCategoria] = useState<Categoria>({} as Categoria)
+
+    const { id } = useParams<{ id: string }>();
+
+    async function buscarPorId(id: string) {
+        try {
+            await listar(`/categorias/${id}`, setCategoria)
+        } catch (error: any) {
+            alert('Tema não encontrado!')
+            console.error(error)
+        }
+    }
+
+    useEffect(() => {
+        if (id !== undefined) {
+            buscarPorId(id)
+        }
+    }, [id])
+
+    async function deletarCategoria() {
+        setIsLoading(true)
+
+        try {
+            await deletar(`/categorias/${id}`)
+
+            alert('Categoria apagada com sucesso')
+
+        } catch (error) {
+            alert('Erro ao apagar a categoria')
+            console.error(error)
+        }
+
+        setIsLoading(false)
+        retornar()
+    }
+
+    function retornar() {
+        navigate("/categorias")
+    }
+	
 	return (
 		<div className="container w-full min-h-[70vh] px-4 pt-6 mx-auto bg-slate-100 flex justify-center">
 			<div className="w-md flex flex-col  overflow-hidden justify-start">
@@ -17,16 +66,29 @@ function DeletarCategoria() {
 					</header>
 
 					<p className="p-4 text-xl text-slate-800 bg-white md:p-8 md:text-3xl">
-						Categoria
+						{categoria.departamento}
 					</p>
 
 					<div className="flex flex-row">
-						<button className="w-full bg-rose-400 hover:bg-rose-500 text-white py-2 flex items-center justify-center transition">
+						<button 
+							className="w-full bg-rose-400 hover:bg-rose-500 text-white py-2 flex items-center justify-center transition"
+							onClick={retornar}	
+						>
 							Não
 						</button>
 
-						<button className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2 flex items-center justify-center transition">
-							Sim
+						<button 
+							className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2 flex items-center justify-center transition"
+							onClick={deletarCategoria}
+						>
+							{ isLoading ?
+								<ClipLoader
+								color="#ffffff"
+								size={24}
+							/>
+								:
+								<span>Sim</span>
+                        	}
 						</button>
 					</div>
 				</div>

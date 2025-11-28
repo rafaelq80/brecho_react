@@ -1,12 +1,16 @@
 ﻿import { PencilIcon, TrashIcon } from '@phosphor-icons/react'
 import { Link } from 'react-router-dom'
+import type Produto from '../../../models/Produto'
 
+interface CardProdutoProps{
+	produto: Produto
+}
 
-function CardProdutos() {
+function CardProdutos({ produto }: CardProdutoProps) {
 	return (
 		<div className="flex flex-col justify-between overflow-hidden bg-slate-50 rounded-lg border border-slate-200 hover:border-rose-400 transition-all duration-300 hover:shadow-lg">
 			<div className="flex items-end justify-end pt-3 pr-3 gap-2">
-				<Link to=''>
+				<Link to={`/editarproduto/${produto.id}`}>
 					<PencilIcon
 						size={22}
 						className="text-slate-400 hover:text-emerald-600 transition-colors"
@@ -14,7 +18,7 @@ function CardProdutos() {
 					/>
 				</Link>
 
-				<Link to=''>
+				<Link to={`/deletarproduto/${produto.id}`}>
 					<TrashIcon
 						size={22}
 						className="text-slate-400 hover:text-rose-400 transition-colors"
@@ -26,25 +30,30 @@ function CardProdutos() {
 			<div className="py-6 px-4">
 				<div className="bg-slate-100 rounded-lg p-4 mb-4">
 					<img
-						src="https://ik.imagekit.io/vzr6ryejm/brecho/produtos/04.png"
-						className="mx-auto h-44 max-w-75 object-contain"
+						src={produto.foto}
+						className="mx-auto h-44 max-w-75 object-cover"
 						alt="Foto do produto"
 					/>
 				</div>
 
 				<div className="space-y-2">
 					<p className="text-sm text-slate-600 text-center tracking-wide uppercase font-light">
-						Nome do Produto
+						{produto.nome}
 					</p>
 					<h3 className="text-2xl font-semibold text-slate-800 text-center">
-						Preço do Produto
+						{
+							Intl.NumberFormat('pt-BR',{
+								style: 'currency',
+								currency: 'BRL',
+							}). format(produto.preco)
+						}
 					</h3>
 					<h4 className="text-base text-slate-800 text-center">
-						Tamanho do Produto
+						{produto.tamanho}
 					</h4>
 					<div className="flex items-center justify-center gap-2">
 						<span className="text-xs text-slate-500 uppercase tracking-wider">
-							Categoria do Produto
+							{produto.categoria?.departamento}
 						</span>
 						<span className="w-1 h-1 bg-amber-500 rounded-full"></span>
 					</div>

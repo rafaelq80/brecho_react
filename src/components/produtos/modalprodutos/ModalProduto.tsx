@@ -18,7 +18,6 @@ function ModalProduto() {
                     borderRadius: '1rem',
                     paddingBottom: '2rem',
                     backgroundColor: '#f1f5f9',
-                    maxHeight: '90vh'
                 }}
             >
                 <FormProduto />
