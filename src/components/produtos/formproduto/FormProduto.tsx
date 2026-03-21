@@ -67,14 +67,14 @@ function FormProduto() {
     function atualizarEstado(e: ChangeEvent<HTMLInputElement>){
 
       const { type, value, name } = e.target;
-      let valor: string | number = value;
+  let valor: string | number = value;
 
-      // Remover zeros a esquerda e converter o texto para float
-      if(["number", "range"].includes(type) || (!isNaN(Number(value)) && value !== "")){
-        const valorSemZeros = value.replace(/^0+(?!$)/, "") || "0"
-        valor = parseFloat(Number(valorSemZeros).toFixed(2))
-      }
+  const camposNumericos = ["preco"]; // adicione aqui outros campos numéricos se precisar
 
+  if(camposNumericos.includes(name) || ["number", "range"].includes(type)){
+    const valorSemZeros = value.replace(/^0+(?!$)/, "") || "0"
+    valor = parseFloat(Number(valorSemZeros).toFixed(2))
+  }
       setProduto({
         ...produto,
         [name]: valor,

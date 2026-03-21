@@ -1,7 +1,7 @@
 import axios from "axios"
 
 export const api = axios.create({
-    baseURL: "https://brecho-spring.onrender.com"
+    baseURL: "http://localhost:4000"
   })
   
   export const listar = async(url: string, setDados: Function) => {
